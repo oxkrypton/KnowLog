@@ -56,6 +56,6 @@ Options:
 
 Commands:
   hello       print a test message
-  wrapper     start codex and save its terminal output
+  wrapper     start an agent and save its terminal output
 `)
 }

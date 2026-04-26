@@ -20,4 +20,8 @@ go run ./cmd/knowlog wrapper -- -h
 
 Set the real Agent binary path in `.env`:
 
+```bash
+AGENT_BIN_PATH=/path/to/agent
+```
+
 Wrapper sessions are saved under `.knowlog/sessions/`.
