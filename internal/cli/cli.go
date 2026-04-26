@@ -4,6 +4,8 @@ import (
 	"flag"
 	"fmt"
 	"io"
+
+	"knowlog/internal/wrapper"
 )
 
 const version = "0.1.0"
@@ -33,6 +35,8 @@ func Run(args []string, stdout io.Writer, stderr io.Writer) int {
 	case "hello":
 		fmt.Fprintln(stdout, "hello from knowlog")
 		return 0
+	case "wrapper":
+		return wrapper.Run(flags.Args()[1:], stdout, stderr)
 	default:
 		fmt.Fprintf(stderr, "unknown command: %s\n\n", flags.Arg(0))
 		printHelp(stderr)
@@ -52,5 +56,6 @@ Options:
 
 Commands:
   hello       print a test message
+  wrapper     start codex and save its terminal output
 `)
 }
