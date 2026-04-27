@@ -38,7 +38,7 @@ func Run(args []string, stdout io.Writer, stderr io.Writer) int {
 	fmt.Fprintf(session.Meta, "started_at=%s\n", startedAt.Format(time.RFC3339))
 
 	//构造并启动子进程
-	exitCode, err := runWrappedProcess(agentBin, agentArgs, session.TerminalLog)
+	exitCode, err := runWrappedProcess(agentBin, agentArgs, session.RawLog)
 
 	finishedAt := time.Now()
 	fmt.Fprintf(session.Meta, "finished_at=%s\n", finishedAt.Format(time.RFC3339))
